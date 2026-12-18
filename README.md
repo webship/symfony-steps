@@ -2,6 +2,10 @@
 
 # symfony-steps
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship-js/symfony-steps) · [GitHub](https://github.com/webship/symfony-steps) · [Issues](https://github.com/webship/symfony-steps/issues) · [Releases](https://github.com/webship/symfony-steps/releases) · [Docs](https://webship.co/docs/webship-js/2.0.x/symfony-step-definitions) · [Webship-js](https://webship.co/docs/webship-js/2.0.x)
+<!-- links:end -->
+
 Cucumber step definitions for testing Symfony apps with
 [webship-js](https://webship.co/docs/webship-js/2.0.x), a BDD browser automation
 harness built on Playwright and Cucumber-js.
@@ -184,8 +188,12 @@ Not tested: creating or deleting an account (the suite never does), a password c
 ## Install
 
 ```bash
-npm install --save-dev @webship-js/symfony-steps
+npm install --save-dev webship-js @webship-js/symfony-steps
 ```
+
+Then add its steps to `cucumber.js`, after those of webship-js, as in [From nothing to a green run](#from-nothing-to-a-green-run).
+
+In the [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x) (container-based, DDEV by default), the [`@webship.co/workspace-symfony`](https://webship.co/docs/webship-workspace/1.0.x/plugins/symfony) plugin builds a site and wires this pack into its tests: see [its Install section](https://github.com/webship/workspace-symfony#install).
 
 ## Quick start
 
@@ -283,6 +291,17 @@ framework and the demo decide.
 - **Failures say what was found.** `Expected the error "Your post should have
   some content!" for the "Content" field. It shows: "Post content is too short
   (10 characters minimum)".` with a hint on where to look.
+
+## Users and roles
+
+The accounts this suite signs in as, each with a real role of Symfony (the build makes them with its own tools).
+
+| User | Role in Symfony | What they can do |
+| --- | --- | --- |
+| `administrator` | ROLE_ADMIN | Back office |
+| `user` | ROLE_USER | Comments, profile |
+
+Roles as Symfony documents them: https://symfony.com/doc/current/security.html#roles
 
 ## Accounts
 
